@@ -22,3 +22,29 @@
 ! Please try again later." Only the stream-creation fetch, only on
 ! cbssports.com: the ad and tracking calls on doubleclick.net stay blocked.
 @@||pubads.g.doubleclick.net/ssai/$xmlhttprequest,domain=cbssports.com
+
+! --- Analytics and device telemetry endpoints (adblock.turtlecute.org) ------
+! Measured in the iOS simulator's Safari (tools/sitecheck/adblock_benchmark.py,
+! 2026-12-03): these hosts loaded with all three blockers on. EasyPrivacy and
+! Peter Lowe's list have no rule for them; the only match was a generic
+! $ping,other rule, which does not cover fetch(). Third-party only, so each
+! company's own sites keep working.
+||analytics.s3.amazonaws.com^$third-party
+||analyticsengine.s3.amazonaws.com^$third-party
+||log.byteoversea.com^$third-party
+||udcm.yahoo.com^$third-party
+||analytics.query.yahoo.com^$third-party
+||log.fc.yahoo.com^$third-party
+||appmetrica.yandex.ru^$third-party
+||adfstat.yandex.ru^$third-party
+||metrika.yandex.ru^$third-party
+||iot-logser.realme.com^$third-party
+||iot-eu-logser.realme.com^$third-party
+||books-analytics-events.apple.com^$third-party
+||notes-analytics-events.apple.com^$third-party
+||weather-analytics-events.apple.com^$third-party
+||data.mistat.xiaomi.com^$third-party
+||data.mistat.india.xiaomi.com^$third-party
+||data.mistat.rus.xiaomi.com^$third-party
+||tracking.rus.miui.com^$third-party
+||grs.hicloud.com^$third-party

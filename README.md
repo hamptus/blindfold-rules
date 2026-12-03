@@ -33,6 +33,10 @@ swift tools/validate_rules.swift v1/*.json   # macOS, uses WKContentRuleListStor
 
 The build also runs on pull requests that change `tools/lists/**` (build and WebKit validation only, nothing is published) and on pushes to `main` that change them (a full publish, as the daily run does).
 
+## Ad block benchmark
+
+Blindfold must block everything [adblock.turtlecute.org](https://adblock.turtlecute.org) tests. After WebKit validation, the build runs `tools/check_adblock_test.py` against the built lists; it checks each of the test's requests (`tools/fixtures/adblock-test.json`) the way Safari applies the rules, and a list below 100% fails the run and is not published. Both files are synced from the app repo, where the live simulator benchmark also lives.
+
 ## Ad Shield drift
 
 Ad Shield, the anti-adblock vendor behind `html-load.com` and `error-report.com`, runs on Yahoo and on about 34 Future plc sites. Blindfold stops it with hand-written rules in `tools/lists/blindfold-ads.txt`, which key on how the loader is delivered today. When the vendor rotates hosts or changes technique, those rules stop matching without any error.
