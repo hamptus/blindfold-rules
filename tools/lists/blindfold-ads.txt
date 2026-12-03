@@ -79,6 +79,19 @@ reuters.com##li[class*="story-cluster-module__ad-reser"]
 ! (AdGuard does the same).
 dailymotion.com#%#//scriptlet('prevent-setTimeout', 'adBlockerDetection')
 
+! --- Soraraw ----------------------------------------------------------------------
+! The Next.js app's AdBlockGuard shows a blocker warning when any probe trips:
+! bait <div class="adsbox"> and <ins class="adsbygoogle"> elements end up hidden
+! (probeCosmeticBait), two of three Google ad scripts fail to load
+! (probeAdScriptsBlocked), or two of three no-cors fetches to Google ad hosts
+! fail (probeDnrAdBlocked, through probeFetchResult). Each probe catches its own
+! errors and reports "not blocked", so make the one call each needs throw when
+! it comes from that probe. The bundle keeps these function names.
+! soraraw.net tells readers to move to soraraw.com, whose newer guard drops the
+! fetch probe; on iPhone and iPad it decides from probeAdScriptsBlocked alone.
+soraraw.net,soraraw.com#%#//scriptlet('abort-on-stack-trace', 'document.createElement', '/probe(CosmeticBait|AdScriptsBlocked)/')
+soraraw.net#%#//scriptlet('abort-on-stack-trace', 'fetch', '/probe(FetchResult|DnrAdBlocked)/')
+
 ! --- The VG Resource (Spriters Resource) ------------------------------------------
 ! <div class="ad-banner"> keeps min-height 90 px around the leaderboard slot,
 ! empty once the ad is blocked.
@@ -87,3 +100,24 @@ spriters-resource.com##.ad-banner
 ! Future plc listing carousels: "Sponsor Content Created With <brand>" native
 ! ad cards (wdn-listv2 items). Empty sponsored labels on ordinary cards are left alone.
 techradar.com,tomsguide.com,tomshardware.com,gamesradar.com#?#.listing__text--sponsored:has-text(/^\s*Sponsor(ed)? Content/i):upward(li.wdn-listv2-item)
+
+! --- Ad SDK endpoints and ad scripts (adblock.turtlecute.org) ----------------
+! Measured in the iOS simulator's Safari (tools/sitecheck/adblock_benchmark.py,
+! 2026-12-03): these loaded with all three blockers on, or passed only because
+! the request failed; EasyList has no rule for them. Hosts are third-party only. The two script names are the common
+! ad-script paths the test (and anti-adblock bait) loads; script only.
+||an.facebook.com^$third-party
+||ads-api.tiktok.com^$third-party
+||ads-sg.tiktok.com^$third-party
+||business-api.tiktok.com^$third-party
+||gemini.yahoo.com^$third-party
+||iadsdk.apple.com^$third-party
+||api-adservices.apple.com^$third-party
+||bdapi-ads.realmemobile.com^$third-party
+||bdapi-in-ads.realmemobile.com^$third-party
+||adsfs.oppomobile.com^$third-party
+||ads.oppomobile.com^$third-party
+||adtech.yahooinc.com^$third-party
+||offerwall.yandex.net^$third-party
+/js/pagead.js$script
+/widget/ads.js$script

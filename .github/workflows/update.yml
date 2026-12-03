@@ -56,6 +56,12 @@ jobs:
       - name: Validate with WebKit's compiler
         run: swift tools/validate_rules.swift --prune v1/ads.json v1/privacy.json v1/annoyances.json
 
+      # Blindfold must block everything adblock.turtlecute.org tests. Lists
+      # below 100% are never published: the run fails before the commit step
+      # and the failure is reported like any other.
+      - name: Ad block benchmark (100% or no publish)
+        run: python3 tools/check_adblock_test.py v1/ads.json v1/privacy.json v1/annoyances.json
+
       - name: Commit and push if changed
         if: github.event_name != 'pull_request'
         run: |
